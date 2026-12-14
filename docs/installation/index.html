@@ -859,6 +859,34 @@
   
 
     
+      
+      
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis" title="Topics">
+    
+  
+    Topics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -967,22 +995,33 @@
 <li>A platform with wheels for the dependencies. CI tests Ubuntu and macOS. The Apple Quartz backend (hint <code>ap</code>) works only on macOS.</li>
 </ul>
 <h2 id="install-the-package">Install the package<a aria-label="Permanent link" class="headerlink" href="#install-the-package" title="Permanent link">&para;</a></h2>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">uv</label><label for="__tabbed_1_2">pip</label><label for="__tabbed_1_3">uv tool (CLI only)</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:1"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">uv</label></div>
 <div class="tabbed-content">
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>uv<span class="w"> </span>add<span class="w"> </span>vexy-pdfsvgpy
+<div class="tabbed-block"></div>
+</div>
+</div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>```bash
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>uv add vexy-pdfsvgpy
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>```
 </code></pre></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:1"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">pip</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block"></div>
 </div>
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pip<span class="w"> </span>install<span class="w"> </span>vexy-pdfsvgpy
+</div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>```bash
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>pip install vexy-pdfsvgpy
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>```
 </code></pre></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:1"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">uv tool (CLI only)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block"></div>
 </div>
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span>vexy-pdfsvgpy
+</div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>```bash
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>uv tool install vexy-pdfsvgpy
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>```
 </code></pre></div>
-</div>
-</div>
-</div>
 <p>The install pulls these runtime dependencies:</p>
 <table>
 <thead>
@@ -1043,38 +1082,34 @@
 <p>The <code>cairo</code> extra needs the Cairo library on the system. The <code>ghostscript</code> extra needs a Ghostscript installation. Without them, the <code>ca</code> and <code>gs</code> hints fail when the conversion runs.</p>
 <h2 id="check-the-install">Check the install<a aria-label="Permanent link" class="headerlink" href="#check-the-install" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Print the version:</p>
+<li>Print the version:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>vexy-pdfsvgpy<span class="w"> </span>version
 </code></pre></div>
 <p>The command prints the installed version.</p>
-</li>
-<li>
-<p>Check the import from Python:</p>
+<ol>
+<li>Check the import from Python:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import vexy_pdfsvgpy; print(vexy_pdfsvgpy.__version__)"</span>
 </code></pre></div>
-</li>
-</ol>
 <p>You can also run the package as a module: <code>python -m vexy_pdfsvgpy version</code>.</p>
 <h2 id="install-from-source">Install from source<a aria-label="Permanent link" class="headerlink" href="#install-from-source" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Clone the repository:</p>
+<li>Clone the repository:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/vexyart/vexy-pdfsvgpy.git
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nb">cd</span><span class="w"> </span>vexy-pdfsvgpy
 </code></pre></div>
-</li>
-<li>
-<p>Create the environment with the development tools:</p>
+<ol>
+<li>Create the environment with the development tools:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>uv<span class="w"> </span>sync<span class="w"> </span>--dev
 </code></pre></div>
-</li>
-<li>
-<p>Run the CLI from the checkout:</p>
+<ol>
+<li>Run the CLI from the checkout:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>uv<span class="w"> </span>run<span class="w"> </span>vexy-pdfsvgpy<span class="w"> </span>version
 </code></pre></div>
-</li>
-</ol>
 <p>The version comes from the latest git tag through <code>hatch-vcs</code>, so a checkout between releases reports a development version such as <code>0.0.6.dev2+g996b83d04</code>.</p>
 
 
@@ -1083,6 +1118,24 @@
 
 
 
+
+  <nav class="md-tags" >
+    
+      
+      
+      
+      
+        <a href="../topics/#tag:developer-guide" class="md-tag md-tag-icon">Developer guide</a>
+      
+    
+      
+      
+      
+      
+        <a href="../topics/#tag:installation" class="md-tag md-tag-icon">Installation</a>
+      
+    
+  </nav>
 
 
 

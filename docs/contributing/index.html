@@ -16,6 +16,8 @@
         <link rel="prev" href="../troubleshooting/">
       
       
+        <link rel="next" href="../topics/">
+      
       
         
       
@@ -890,6 +892,34 @@
   
 
     
+      
+      
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis" title="Topics">
+    
+  
+    Topics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -1028,18 +1058,16 @@
 <h2 id="set-up-a-development-environment">Set up a development environment<a aria-label="Permanent link" class="headerlink" href="#set-up-a-development-environment" title="Permanent link">&para;</a></h2>
 <p>Prerequisites: Python 3.12 or later, <a href="https://docs.astral.sh/uv/"><code>uv</code></a> and git.</p>
 <ol>
-<li>
-<p>Clone the repository:</p>
+<li>Clone the repository:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/vexyart/vexy-pdfsvgpy.git
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>vexy-pdfsvgpy
 </code></pre></div>
-</li>
-<li>
-<p>Install the package and the <code>dev</code> dependency group (<code>pytest</code>, <code>pytest-cov</code>, <code>ruff</code>, <code>mypy</code>, <code>lxml-stubs</code>):</p>
+<ol>
+<li>Install the package and the <code>dev</code> dependency group (<code>pytest</code>, <code>pytest-cov</code>, <code>ruff</code>, <code>mypy</code>, <code>lxml-stubs</code>):</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>uv<span class="w"> </span>sync<span class="w"> </span>--dev
 </code></pre></div>
-</li>
-</ol>
 <h2 id="run-the-checks">Run the checks<a aria-label="Permanent link" class="headerlink" href="#run-the-checks" title="Permanent link">&para;</a></h2>
 <p>These are the commands CI runs (<code>.github/workflows/ci.yml</code>):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>uv<span class="w"> </span>run<span class="w"> </span>ruff<span class="w"> </span>check<span class="w"> </span>src<span class="w"> </span>tests
@@ -1115,6 +1143,17 @@
 
 
 
+  <nav class="md-tags" >
+    
+      
+      
+      
+      
+        <a href="../topics/#tag:developer-guide" class="md-tag md-tag-icon">Developer guide</a>
+      
+    
+  </nav>
+
 
 
 
@@ -1167,6 +1206,15 @@
             </div>
           </a>
         
+        
+          <a href="../topics/" class="md-footer__link md-footer__link--next" aria-label="Next: Topics">
+            <div class="md-footer__title">
+              <div class="md-ellipsis">Topics</div>
+            </div>
+            <div class="md-footer__button md-icon fly-arrow fly-arrow--forward" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
         
       </nav>
     

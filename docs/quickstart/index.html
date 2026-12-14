@@ -914,6 +914,34 @@
   
 
     
+      
+      
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis" title="Topics">
+    
+  
+    Topics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -1079,14 +1107,12 @@
 </ul>
 <h2 id="rasterize-a-pdf-page-to-png">Rasterize a PDF page to PNG<a aria-label="Permanent link" class="headerlink" href="#rasterize-a-pdf-page-to-png" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Run the conversion:</p>
+<li>Run the conversion:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>vexy-pdfsvgpy<span class="w"> </span>convert<span class="w"> </span>--input<span class="w"> </span>report.pdf<span class="w"> </span>--output<span class="w"> </span>report.png
 </code></pre></div>
-</li>
-<li>
-<p>Read the summary table. It lists the input path, the output path and the output size in bytes.</p>
-</li>
+<ol>
+<li>Read the summary table. It lists the input path, the output path and the output size in bytes.</li>
 </ol>
 <p>The default backend, <code>pymupdf</code>, renders the first page (<code>page=0</code>) at 300 dpi. The same call from Python:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">vexy_pdfsvgpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">convert</span>
@@ -1123,19 +1149,17 @@
 <p>The bitmap is placed in a one-page PDF without tracing.</p>
 <h2 id="split-and-merge-pdfs">Split and merge PDFs<a aria-label="Permanent link" class="headerlink" href="#split-and-merge-pdfs" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Split a multi-page PDF into one file per page:</p>
+<li>Split a multi-page PDF into one file per page:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>vexy-pdfsvgpy<span class="w"> </span>split<span class="w"> </span>--input<span class="w"> </span>book.pdf<span class="w"> </span>--out_dir<span class="w"> </span>./pages/
 </code></pre></div>
 <p>For a three-page <code>book.pdf</code>, the result is <code>pages/book-pikepdf-page-01.pdf</code>, <code>pages/book-pikepdf-page-02.pdf</code> and <code>pages/book-pikepdf-page-03.pdf</code>.</p>
-</li>
-<li>
-<p>Merge PDFs back into one file:</p>
+<ol>
+<li>Merge PDFs back into one file:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>vexy-pdfsvgpy<span class="w"> </span>merge<span class="w"> </span>--inputs<span class="w"> </span><span class="s2">"pages/book-pikepdf-page-01.pdf,pages/book-pikepdf-page-03.pdf"</span><span class="w"> </span>--output<span class="w"> </span>short.pdf
 </code></pre></div>
 <p>The pages appear in the order of the comma-separated list.</p>
-</li>
-</ol>
 <h2 id="normalize-a-pdf">Normalize a PDF<a aria-label="Permanent link" class="headerlink" href="#normalize-a-pdf" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>vexy-pdfsvgpy<span class="w"> </span>regularize<span class="w"> </span>--input<span class="w"> </span>messy.pdf<span class="w"> </span>--output<span class="w"> </span>clean.pdf
 </code></pre></div>
@@ -1160,6 +1184,17 @@
 
 
 
+
+  <nav class="md-tags" >
+    
+      
+      
+      
+      
+        <a href="../topics/#tag:developer-guide" class="md-tag md-tag-icon">Developer guide</a>
+      
+    
+  </nav>
 
 
 

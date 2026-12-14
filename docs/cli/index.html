@@ -931,6 +931,34 @@
   
 
     
+      
+      
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis" title="Topics">
+    
+  
+    Topics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -1210,11 +1238,14 @@
 <p><code>--regularize</code>, <code>--dim</code>, <code>--scale</code>, <code>--top</code>, <code>--bottom</code>, <code>--left</code>, <code>--right</code>, <code>--crop</code>, <code>--gray</code>, <code>--invert</code>, <code>--vivid</code>, <code>--bright</code>, <code>--contrast</code>, <code>--backdrop</code>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Transform flags are not wired up yet</p>
-<p>In the current release these flags are passed unchanged to the backend function. No backend accepts them, so a conversion that uses one fails with exit code <code>1</code>, for example:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>BackendFailure:  pdf_to_png failed: pdf_to_png() got an unexpected keyword argument 'gray'
-</code></pre></div>
-<p>The exception is a same-format conversion such as PDF to PDF, where the CLI ignores extra options. The <code>regularize</code> subcommand relies on this. The size, crop and color operations exist as library modules (<code>vexy_pdfsvgpy.operations.sizecrop</code> and <code>vexy_pdfsvgpy.operations.color</code>) but are not yet called by <code>convert</code>.</p>
 </div>
+<p>In the current release these flags are passed unchanged to the backend function. No backend accepts them, so a conversion that uses one fails with exit code <code>1</code>, for example:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>```text
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>BackendFailure:  pdf_to_png failed: pdf_to_png() got an unexpected keyword argument 'gray'
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>```
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>The exception is a same-format conversion such as PDF to PDF, where the CLI ignores extra options. The `regularize` subcommand relies on this. The size, crop and color operations exist as library modules (`vexy_pdfsvgpy.operations.sizecrop` and `vexy_pdfsvgpy.operations.color`) but are not yet called by `convert`.
+</code></pre></div>
 <h3 id="directory-input">Directory input<a aria-label="Permanent link" class="headerlink" href="#directory-input" title="Permanent link">&para;</a></h3>
 <p>When <code>--input</code> is a directory:</p>
 <ol>
@@ -1305,6 +1336,24 @@
 
 
 
+
+  <nav class="md-tags" >
+    
+      
+      
+      
+      
+        <a href="../topics/#tag:command-line" class="md-tag md-tag-icon">Command line</a>
+      
+    
+      
+      
+      
+      
+        <a href="../topics/#tag:developer-guide" class="md-tag md-tag-icon">Developer guide</a>
+      
+    
+  </nav>
 
 
 
