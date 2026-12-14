@@ -28,14 +28,14 @@ A single unified Python API over a small, deterministic set of self-contained ba
 
 `IDEA.md` spends thousands of words filtering libraries by the strict rule **"pip install → works everywhere, no system libs, no post-install setup"**. The conclusion is a fixed stack. Respect it:
 
-| Capability          | Backend                                      |
-| ------------------- | -------------------------------------------- |
-| PDF → PNG           | `pymupdf` or `pypdfium2`                     |
-| PDF → SVG           | `pymupdf` (`page.get_svg_image()`)           |
-| SVG → PNG           | `resvg-py` (preferred) or `pymupdf`          |
-| SVG → PDF           | `pymupdf` (open SVG, save as PDF)            |
-| PDF split / merge   | `pypdf` (simple), `pikepdf` (lossless)       |
-| PNG → SVG           | `vtracer`                                    |
+| Capability        | Backend                                |
+| ----------------- | -------------------------------------- |
+| PDF → PNG         | `pymupdf` or `pypdfium2`               |
+| PDF → SVG         | `pymupdf` (`page.get_svg_image()`)     |
+| SVG → PNG         | `resvg-py` (preferred) or `pymupdf`    |
+| SVG → PDF         | `pymupdf` (open SVG, save as PDF)      |
+| PDF split / merge | `pypdf` (simple), `pikepdf` (lossless) |
+| PNG → SVG         | `vtracer`                              |
 
 **Do not add** `cairosvg`, `pdf2image`, `svglib`, `Pillow` (for PDF), `skia-python`, or anything requiring Cairo / Poppler / Ghostscript / libcairo. They are explicitly rejected in `IDEA.md` because they break the self-contained install rule. If a task seems to need one of those, stop and re-read the relevant section of `IDEA.md` — there is almost always a Tier-1 alternative.
 

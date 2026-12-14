@@ -1,3 +1,8 @@
+---
+this_file: src_docs/md/api.md
+tags: [API]
+---
+
 # Python API
 
 Everything on this page is importable from `vexy_pdfsvgpy` unless a module path is given.
@@ -30,16 +35,16 @@ convert(
 
 The single entry point. It takes an input path and an output path, works out the formats, plans the conversion and runs it.
 
-| Parameter | Meaning |
-|---|---|
-| `input` | Source file or directory. Must exist. |
-| `output` | Destination file, or a directory for packaging `d`. |
-| `vinput`, `binput` | Input [format spec](format-grammar.md). `vinput` wins if both are set. Required when `input` is a directory. |
-| `voutput`, `boutput` | Output format spec. `voutput` wins if both are set. |
-| `hints` | Backend preference, as a string such as `"re,mu"` or a `Hints` object. See [Backends](backends.md#hints). |
-| `recursive` | Option. With a directory input, search subdirectories. |
-| `glob` | Option. With a directory input, select files with this glob pattern. |
-| `**options` | Everything else is passed to the backend function. See below. |
+| Parameter            | Meaning                                                                                                      |
+| -------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `input`              | Source file or directory. Must exist.                                                                        |
+| `output`             | Destination file, or a directory for packaging `d`.                                                          |
+| `vinput`, `binput`   | Input [format spec](format-grammar.md). `vinput` wins if both are set. Required when `input` is a directory. |
+| `voutput`, `boutput` | Output format spec. `voutput` wins if both are set.                                                          |
+| `hints`              | Backend preference, as a string such as `"re,mu"` or a `Hints` object. See [Backends](backends.md#hints).    |
+| `recursive`          | Option. With a directory input, search subdirectories.                                                       |
+| `glob`               | Option. With a directory input, select files with this glob pattern.                                         |
+| `**options`          | Everything else is passed to the backend function. See below.                                                |
 
 Return value:
 
@@ -49,10 +54,10 @@ Return value:
 What `convert()` does, in order:
 
 1. Checks that `input` and `output` are given and that `input` exists. Otherwise it raises `InvalidInput`.
-2. Builds the input spec from `vinput`, `binput`, or the input extension.
-3. Builds the output spec from `voutput`, `boutput`, or the output extension.
-4. Collects the input files. A directory is expanded only for input packaging `d`.
-5. Calls `plan()` and `execute()` for each file.
+1. Builds the input spec from `vinput`, `binput`, or the input extension.
+1. Builds the output spec from `voutput`, `boutput`, or the output extension.
+1. Collects the input files. A directory is expanded only for input packaging `d`.
+1. Calls `plan()` and `execute()` for each file.
 
 ### Backend keyword arguments
 
@@ -83,13 +88,13 @@ class FormatSpec:
     content: Content | None = None
 ```
 
-| Member | Description |
-|---|---|
-| `FormatSpec.parse(s)` | Parse a string such as `"pdf_mo"`. Raises `InvalidInput`. |
+| Member                            | Description                                               |
+| --------------------------------- | --------------------------------------------------------- |
+| `FormatSpec.parse(s)`             | Parse a string such as `"pdf_mo"`. Raises `InvalidInput`. |
 | `FormatSpec.from_extension(path)` | Default spec for `.pdf`, `.svg`, `.png`, `.jpg`, `.jpeg`. |
-| `str(spec)` | Shortest canonical form; round-trips with `parse()`. |
-| `spec.is_vector` | `True` for `pdf` and `svg`. |
-| `spec.is_bitmap` | `True` for `png` and `jpg`. |
+| `str(spec)`                       | Shortest canonical form; round-trips with `parse()`.      |
+| `spec.is_vector`                  | `True` for `pdf` and `svg`.                               |
+| `spec.is_bitmap`                  | `True` for `png` and `jpg`.                               |
 
 ```python
 spec = FormatSpec.parse("svg_lt")
@@ -136,12 +141,12 @@ execute(steps, Path("logo.svg"), Path("logo.png"))
 
 All errors derive from `VexyError`.
 
-| Class | Raised when |
-|---|---|
-| `InvalidInput` | A path is missing, a format spec or hint is invalid, an extension is unknown, or a directory has no matching files. |
-| `UnsupportedConversion` | No backend is registered for the conversion. |
-| `BackendFailure` | A backend raised. Attributes: `backend` (name), `op` (capability), `original` (the exception). The message reads `[backend] op failed: original`. |
-| `UnsupportedOnPlatform` | Defined for platform-specific operations. The Apple backend currently reports non-macOS use through `BackendFailure` instead. |
+| Class                   | Raised when                                                                                                                                       |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `InvalidInput`          | A path is missing, a format spec or hint is invalid, an extension is unknown, or a directory has no matching files.                               |
+| `UnsupportedConversion` | No backend is registered for the conversion.                                                                                                      |
+| `BackendFailure`        | A backend raised. Attributes: `backend` (name), `op` (capability), `original` (the exception). The message reads `[backend] op failed: original`. |
+| `UnsupportedOnPlatform` | Defined for platform-specific operations. The Apple backend currently reports non-macOS use through `BackendFailure` instead.                     |
 
 ```python
 from vexy_pdfsvgpy import convert, VexyError
@@ -164,13 +169,13 @@ except VexyError as e:
 
 `vexy_pdfsvgpy.operations.reshape` combines and splits documents directly, outside `convert()`:
 
-| Function | Result |
-|---|---|
-| `pages2docs_pdf(src, out_dir, *, stem=None)` | One PDF per page, via `pikepdf`. Returns the list of paths. |
-| `docs2pages_pdf(srcs, dst)` | One multi-page PDF, via `pikepdf`. |
-| `docs2layers_pdf(srcs, dst, *, labels=None)` | One page with each source's first page in its own optional content group (OCG). Default labels: `Layer 1`, `Layer 2`, and so on. |
+| Function                                     | Result                                                                                                                                               |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pages2docs_pdf(src, out_dir, *, stem=None)` | One PDF per page, via `pikepdf`. Returns the list of paths.                                                                                          |
+| `docs2pages_pdf(srcs, dst)`                  | One multi-page PDF, via `pikepdf`.                                                                                                                   |
+| `docs2layers_pdf(srcs, dst, *, labels=None)` | One page with each source's first page in its own optional content group (OCG). Default labels: `Layer 1`, `Layer 2`, and so on.                     |
 | `docs2layers_svg(srcs, dst, *, labels=None)` | One SVG with each source in an Inkscape layer: `<g inkscape:groupmode="layer" inkscape:label="...">`. Size and `viewBox` come from the first source. |
-| `layers2docs_svg(src, out_dir)` | One SVG per Inkscape layer, named `{stem}-{label}.svg`. Falls back to top-level `<g>` elements when there are no Inkscape layers. |
+| `layers2docs_svg(src, out_dir)`              | One SVG per Inkscape layer, named `{stem}-{label}.svg`. Falls back to top-level `<g>` elements when there are no Inkscape layers.                    |
 
 ```python
 from pathlib import Path

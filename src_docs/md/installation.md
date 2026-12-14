@@ -1,3 +1,8 @@
+---
+this_file: src_docs/md/installation.md
+tags: [Installation]
+---
+
 # Installation
 
 ## Requirements
@@ -9,36 +14,42 @@
 
 === "uv"
 
-    ```bash
-    uv add vexy-pdfsvgpy
-    ```
+````
+```bash
+uv add vexy-pdfsvgpy
+```
+````
 
 === "pip"
 
-    ```bash
-    pip install vexy-pdfsvgpy
-    ```
+````
+```bash
+pip install vexy-pdfsvgpy
+```
+````
 
 === "uv tool (CLI only)"
 
-    ```bash
-    uv tool install vexy-pdfsvgpy
-    ```
+````
+```bash
+uv tool install vexy-pdfsvgpy
+```
+````
 
 The install pulls these runtime dependencies:
 
-| Package | Role |
-|---|---|
-| `pymupdf` | PDF to PNG, PDF to SVG, SVG to PDF, normalization |
-| `pypdfium2` | Alternate PDF to PNG renderer |
-| `pypdf` | Pure-Python PDF split and merge |
-| `pikepdf` | Lossless PDF split and merge |
-| `resvg-py` | SVG to PNG through the Rust `resvg` renderer |
-| `vtracer` | PNG or JPG to SVG tracing |
-| `Pillow` | Bitmap metadata and color operations |
-| `lxml` | Layered SVG composition and splitting |
-| `fire`, `loguru`, `rich` | CLI, logging, terminal output |
-| `pyobjc-framework-Quartz`, `pyobjc-framework-Cocoa` | macOS only: the `ap` backend |
+| Package                                             | Role                                              |
+| --------------------------------------------------- | ------------------------------------------------- |
+| `pymupdf`                                           | PDF to PNG, PDF to SVG, SVG to PDF, normalization |
+| `pypdfium2`                                         | Alternate PDF to PNG renderer                     |
+| `pypdf`                                             | Pure-Python PDF split and merge                   |
+| `pikepdf`                                           | Lossless PDF split and merge                      |
+| `resvg-py`                                          | SVG to PNG through the Rust `resvg` renderer      |
+| `vtracer`                                           | PNG or JPG to SVG tracing                         |
+| `Pillow`                                            | Bitmap metadata and color operations              |
+| `lxml`                                              | Layered SVG composition and splitting             |
+| `fire`, `loguru`, `rich`                            | CLI, logging, terminal output                     |
+| `pyobjc-framework-Quartz`, `pyobjc-framework-Cocoa` | macOS only: the `ap` backend                      |
 
 ## Optional extras
 
@@ -56,17 +67,17 @@ The `cairo` extra needs the Cairo library on the system. The `ghostscript` extra
 
 1. Print the version:
 
-    ```bash
-    vexy-pdfsvgpy version
-    ```
+   ```bash
+   vexy-pdfsvgpy version
+   ```
 
-    The command prints the installed version.
+   The command prints the installed version.
 
-2. Check the import from Python:
+1. Check the import from Python:
 
-    ```bash
-    python -c "import vexy_pdfsvgpy; print(vexy_pdfsvgpy.__version__)"
-    ```
+   ```bash
+   python -c "import vexy_pdfsvgpy; print(vexy_pdfsvgpy.__version__)"
+   ```
 
 You can also run the package as a module: `python -m vexy_pdfsvgpy version`.
 
@@ -74,21 +85,21 @@ You can also run the package as a module: `python -m vexy_pdfsvgpy version`.
 
 1. Clone the repository:
 
-    ```bash
-    git clone https://github.com/vexyart/vexy-pdfsvgpy.git
-    cd vexy-pdfsvgpy
-    ```
+   ```bash
+   git clone https://github.com/vexyart/vexy-pdfsvgpy.git
+   cd vexy-pdfsvgpy
+   ```
 
-2. Create the environment with the development tools:
+1. Create the environment with the development tools:
 
-    ```bash
-    uv sync --dev
-    ```
+   ```bash
+   uv sync --dev
+   ```
 
-3. Run the CLI from the checkout:
+1. Run the CLI from the checkout:
 
-    ```bash
-    uv run vexy-pdfsvgpy version
-    ```
+   ```bash
+   uv run vexy-pdfsvgpy version
+   ```
 
 The version comes from the latest git tag through `hatch-vcs`, so a checkout between releases reports a development version such as `0.0.6.dev2+g996b83d04`.

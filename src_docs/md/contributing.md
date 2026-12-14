@@ -6,16 +6,16 @@ Prerequisites: Python 3.12 or later, [`uv`](https://docs.astral.sh/uv/) and git.
 
 1. Clone the repository:
 
-    ```bash
-    git clone https://github.com/vexyart/vexy-pdfsvgpy.git
-    cd vexy-pdfsvgpy
-    ```
+   ```bash
+   git clone https://github.com/vexyart/vexy-pdfsvgpy.git
+   cd vexy-pdfsvgpy
+   ```
 
-2. Install the package and the `dev` dependency group (`pytest`, `pytest-cov`, `ruff`, `mypy`, `lxml-stubs`):
+1. Install the package and the `dev` dependency group (`pytest`, `pytest-cov`, `ruff`, `mypy`, `lxml-stubs`):
 
-    ```bash
-    uv sync --dev
-    ```
+   ```bash
+   uv sync --dev
+   ```
 
 ## Run the checks
 
@@ -48,21 +48,21 @@ The larger real-world samples in `testdata/` are not in git and are not needed t
 
 `examples/` holds runnable scripts that use the public API:
 
-| Script | What it does |
-|---|---|
-| `convert_coupon.py` | Splits a PDF, rasterizes each page at 300 dpi, merges the results |
-| `trace_logo.py` | SVG → PNG → traced SVG round trip through `vtracer` |
-| `layer_stack.py` | Stacks SVGs into a layered SVG and a layered PDF with OCGs |
-| `regularize_batch.py` | Normalizes every fixture in `testdata/` |
+| Script                | What it does                                                      |
+| --------------------- | ----------------------------------------------------------------- |
+| `convert_coupon.py`   | Splits a PDF, rasterizes each page at 300 dpi, merges the results |
+| `trace_logo.py`       | SVG → PNG → traced SVG round trip through `vtracer`               |
+| `layer_stack.py`      | Stacks SVGs into a layered SVG and a layered PDF with OCGs        |
+| `regularize_batch.py` | Normalizes every fixture in `testdata/`                           |
 
 Run one with `uv run examples/trace_logo.py`.
 
 ## Add or change a backend
 
 1. Read `IDEA.md` and `SPEC.md` §2 first. A default backend must install as a self-contained wheel with no system library.
-2. Add a module under `src/vexy_pdfsvgpy/backends/`. Functions take `src: Path, dst: Path` plus keyword-only options, return `dst`, and raise `RuntimeError("[name] op failed: ...")`.
-3. Register the functions in `dispatch._load_table()` inside `try`/`except ImportError`, with a `Hint`.
-4. Add tests under `tests/backends/`.
+1. Add a module under `src/vexy_pdfsvgpy/backends/`. Functions take `src: Path, dst: Path` plus keyword-only options, return `dst`, and raise `RuntimeError("[name] op failed: ...")`.
+1. Register the functions in `dispatch._load_table()` inside `try`/`except ImportError`, with a `Hint`.
+1. Add tests under `tests/backends/`.
 
 ## Documentation
 

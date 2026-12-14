@@ -1,75 +1,74 @@
 # pdfsvgpy
 
-`pdfsvgpy` should be a Python package and a Fire CLI tool. 
+`pdfsvgpy` should be a Python package and a Fire CLI tool.
 
-## Tool stack 
+## Tool stack
 
-### PDF 
+### PDF
 
 #### Apple frameworks
 
 - see external/pdfsvgpy_demo.py and external/fl-uap-2604-coupon.command
 
-#### PikePDF 
+#### PikePDF
 
-- PyPI https://pypi.org/project/pikepdf/ 
+- PyPI https://pypi.org/project/pikepdf/
 - Github https://github.com/pikepdf/pikepdf
 - Local copy external/pikepdf
 
-#### PyMuPDF 
+#### PyMuPDF
 
-- PyPI https://pypi.org/project/PyMuPDF/ 
-- Github https://github.com/pymupdf/pymupdf 
+- PyPI https://pypi.org/project/PyMuPDF/
+- Github https://github.com/pymupdf/pymupdf
 - Local copy external/pymupdf
 
-### SVG 
+### SVG
 
 #### ReSVG / usvg
 
-- PyPI https://pypi.org/project/resvg_py/ 
-- Github https://github.com/baseplate-admin/resvg-py 
+- PyPI https://pypi.org/project/resvg_py/
+- Github https://github.com/baseplate-admin/resvg-py
 - Github https://github.com/typst/svg2pdf (doesn’t build)
-- Github https://github.com/linebender/resvg 
+- Github https://github.com/linebender/resvg
 - Local copy external/resvg-py
 - Local copy external/svg2pdf
 - Local copy external/resvg
 
-#### Svgelements 
+#### Svgelements
 
-- PyPI https://pypi.org/project/svgelements/ 
+- PyPI https://pypi.org/project/svgelements/
 - Github https://github.com/deeplook/svgelements
 - Local copy external/svgelements
 
 #### svgpathtools
 
-- PyPI https://pypi.org/project/svgpathtools/ 
+- PyPI https://pypi.org/project/svgpathtools/
 - Github https://github.com/mathandy/svgpathtools
 - Local copy external/svgpathtools
 
-#### picosvgx 
+#### picosvgx
 
-- PyPI https://pypi.org/project/picosvgx/ 
+- PyPI https://pypi.org/project/picosvgx/
 - Github https://github.com/ximinng/picosvgx
 - Local copy external/picosvgx
 
-#### vexy-vsvg 
+#### vexy-vsvg
 
 - PyPI None (Rust only)
 - Github https://github.com/vexyart/vexy-vsvg
 - Local copy external/vexy-vsvg
 
-## General notes 
+## General notes
 
-Storing embedded fonts inside SVG is not reliable. SVG fonts are deprecated and many tools don’t handle `glyph` objects embedded inside SVG at all.  
-
+Storing embedded fonts inside SVG is not reliable. SVG fonts are deprecated and many tools don’t handle `glyph` objects embedded inside SVG at all.
 
 ## Input and output file format support
 
-The tool should support the following input and output file formats. It should choose an optimal path of tools to be used during the transformation, depending on the input format, the output format, and the operations to be performed. It should accept 'hints' from the user to use certain tools if multiple tools are available for the same transformation or operation. 
+The tool should support the following input and output file formats. It should choose an optimal path of tools to be used during the transformation, depending on the input format, the output format, and the operations to be performed. It should accept 'hints' from the user to use certain tools if multiple tools are available for the same transformation or operation.
 
-There are two types of formats: vector and bitmap. 
+There are two types of formats: vector and bitmap.
 
-There are four roles of format: --vinput, --voutput, --binput, --boutput. There is also the simplified specification: --input, --output, which can take for either vector or bitmap. 
+There are four roles of format: --vinput, --voutput, --binput, --boutput. There is also the simplified specification: --input, --output, which can take for either vector or bitmap.
 
 If --binput is specified, a vinput can be specified or is implied, and the tool will package the input bitmap into a vector input format for further processing. If --input is a bitmap, then it’s used as --binput
 If --boutput is specified, a voutput can be specified or is implied, and the tool will first route the data to the voutput format and then rasterize into the boutput format. If --output is a bitmap, then it’s used as --boutput
@@ -78,38 +77,38 @@ If --voutput is specified, then we don’t deal with output bitmaps so we skip t
 
 ### Vector format: `pdf`
 
-Packaging qualifiers: 
+Packaging qualifiers:
 
 - `d` for collection of single-page files (DEFAULT, can be omitted)
 - `m` for multi-page file
 - `l` for layered single-page file
 - `s` for single-page file
 
-Content qualifiers: 
+Content qualifiers:
 
 - `o` for outlines (DEFAULT)
 - `t` for text, with embedded fonts if possible
-- `b` for bitmap-only 
+- `b` for bitmap-only
 
 The fully qualified format names is `{format}-{packaging}{content}`, for example `pdf_mo` means a multi-page PDF file with outlines. Either the packaging or the content qualifiers can be omitted for output if they are the default.
 
 ### Vector format: `svg`
 
-Packaging qualifiers: 
+Packaging qualifiers:
 
 - `d` for collection of files (DEFAULT, can be omitted)
 - `l` for layered single-page file
 - `s` for single-page file
 
-Content qualifiers: 
+Content qualifiers:
 
 - `o` for outlines (DEFAULT)
 - `t` for text, with embedded fonts if possible
-- `b` for bitmap-only 
+- `b` for bitmap-only
 
 ### Bitmap format: `png`
 
-Packaging qualifiers: 
+Packaging qualifiers:
 
 - `d` for collection of files (DEFAULT, can be omitted)
 - `l` for layered single-page file (= APNG with multiple frames and 0 delay between the frames)
@@ -117,7 +116,7 @@ Packaging qualifiers:
 
 ### Bitmap format: `jpg`
 
-Packaging qualifiers: 
+Packaging qualifiers:
 
 - `d` for collection of files (DEFAULT, can be omitted)
 - `s` for single-page file
@@ -131,27 +130,27 @@ Packaging qualifiers:
 
 ## Documents, pages and layers
 
-If vinput is `m` (PDF only), then each page is treated as a document, so we need to separate the pages into documents (pages2docs). 
-If vinput is `l`, then each layer is treated as a document, so we need to separate the layers into documents (layers2docs). 
-If vinput is `d`, then each file is treated as a document. If vinput is `s`, then it’s like `d` with just a single file. 
+If vinput is `m` (PDF only), then each page is treated as a document, so we need to separate the pages into documents (pages2docs).
+If vinput is `l`, then each layer is treated as a document, so we need to separate the layers into documents (layers2docs).
+If vinput is `d`, then each file is treated as a document. If vinput is `s`, then it’s like `d` with just a single file.
 
 If voutput is `m` (PDF only), then each document becomes a page (docs2pages).
-If voutput is `l`, then each document becomes a layer (docs2layers). 
-If voutput is `d`, then each document becomes a file. If voutput is `s`, then it’s like `d` with just a single file. 
+If voutput is `l`, then each document becomes a layer (docs2layers).
+If voutput is `d`, then each document becomes a file. If voutput is `s`, then it’s like `d` with just a single file.
 
-## Pages and layers to documents on input 
+## Pages and layers to documents on input
 
-- pages2docs, PDF input: 
+- pages2docs, PDF input:
   - pk: `pdf.pages.extend(source.pages[:n])`
   - mu: `doc.insert_pdf(doc, from_page=i, to_page=i)`
-- docs2pages, PDF output: 
+- docs2pages, PDF output:
   - pk: `pdf.pages.extend(source.pages)`
   - mu: `doc.insert_pdf(doc)`
 - layers2docs, PDF input: mu: convert_to_pdf after using set_layer_ui_config to set the layer UI config
-- layers2docs, SVG input: Use an SVG parser to somehow split SVG groups into documents 
+- layers2docs, SVG input: Use an SVG parser to somehow split SVG groups into documents
 - layers2docs, PNG output: If input is an APNG, then each frame is treated as a document
 
-## Documents to pages and layers on output 
+## Documents to pages and layers on output
 
 ### docs2pages, PDF output
 
@@ -170,10 +169,11 @@ This assumes that all documents have the same width x height dimensions, if not,
 This is the most powerful approach if your target is a **PDF with proper toggleable layers**. PyMuPDF has full support for Optional Content Groups (OCGs) — the PDF spec's native layer mechanism. [pymupdf.readthedocs](https://pymupdf.readthedocs.io/en/latest/recipes-optional-content.html)
 
 The workflow:
+
 1. Open each source PDF or page
-2. Create a new output PDF with one target page
-3. For each source, create an OCG (layer) via `doc.add_ocg(name, on=True)`
-4. Use `page.show_pdf_page(rect, src_doc, page_num, oc=ocg_xref)` to draw each source page onto the target page, bound to its OCG
+1. Create a new output PDF with one target page
+1. For each source, create an OCG (layer) via `doc.add_ocg(name, on=True)`
+1. Use `page.show_pdf_page(rect, src_doc, page_num, oc=ocg_xref)` to draw each source page onto the target page, bound to its OCG
 
 ```python
 import pymupdf
@@ -263,25 +263,25 @@ The `inkscape:groupmode="layer"` and `inkscape:label` attributes cause Inkscape 
 ## `--regularize`
 
 - if vinput is an SVG document, pass it through usvg (from resvg)
-- if input is a PDF page, pass it through PyMuPDF convert_to_pdf() 
+- if input is a PDF page, pass it through PyMuPDF convert_to_pdf()
 
 ## size-and-crop
 
-size-and-crop harmonizes the visible area of all documents to the target dimensions. In the CLI it’s triggered if `dim` is given and not `none`. 
+size-and-crop harmonizes the visible area of all documents to the target dimensions. In the CLI it’s triggered if `dim` is given and not `none`.
 
-### Dimensions 
+### Dimensions
 
-#### Parameter `--dim` = target dimension, with values: 
+#### Parameter `--dim` = target dimension, with values:
 
 - `none` (default) = don’t change the dimension, don’t perform the size-and-crop operation
-- `largest` = largest document, 
+- `largest` = largest document,
 - `first` = first document,
 - `last` = last document,
 - specific `"WWWWxHHHH"` dimension in pixels
 
-If `dim` is given, we also must add a transparent rectangle to the each document that is sized to the target dimension, regardless of the scaling and cropping. 
+If `dim` is given, we also must add a transparent rectangle to the each document that is sized to the target dimension, regardless of the scaling and cropping.
 
-#### Parameter `--scale` = scaling method, with values: 
+#### Parameter `--scale` = scaling method, with values:
 
 - `fit` (default)
 - `keep`
@@ -291,16 +291,16 @@ If `dim` is given, we also must add a transparent rectangle to the each document
 
 #### Alignment parameters `--top`, `--bottom`, `--left`, `--right`
 
-- `--top` with value: `NNN` (%) or `auto` (default), 
-- `--bottom` with value: `NNN` (%) or `auto` (default), 
-- `--left` with value: `NNN` (%) or `auto` (default), 
+- `--top` with value: `NNN` (%) or `auto` (default),
+- `--bottom` with value: `NNN` (%) or `auto` (default),
+- `--left` with value: `NNN` (%) or `auto` (default),
 - `--right` with value: `NNN` (%) or `auto` (default)
 
-This works like CSS; if top and botom margins are specified, bottom is auto; if left and right margins are specified, right is auto; 
+This works like CSS; if top and botom margins are specified, bottom is auto; if left and right margins are specified, right is auto;
 
 #### Parameter `--crop`
 
-Crop and pad to the target dimension after scaling. Possible values: 
+Crop and pad to the target dimension after scaling. Possible values:
 
 - `all` (default) = crop and pad with transparency to the precise target dimension
 - `keep` = don’t crop or pad
@@ -308,7 +308,7 @@ Crop and pad to the target dimension after scaling. Possible values:
 - `height` = only crop to the target height those that are taller
 - `down` = only crop to the target width those that are wider and crop to the target height those that are taller
 
-## Color 
+## Color
 
 - Parameter `--gray`: if given, convert to grayscale
 
@@ -320,5 +320,4 @@ Crop and pad to the target dimension after scaling. Possible values:
 
 - Parameter `--contrast N`: if given, increase the contrast of colors by N or decrease if N < 0
 
-- Parameter `--backdrop COLOR`: if given, add a backdrop color (rectangle filled with that color) to every page, where color can be `#rrggbb` or `rrggbbaa` or `white` or `black` or `dominant` If it’s `dominant`, we rasterize the page and use the dominant color of the bitmap. 
-
+- Parameter `--backdrop COLOR`: if given, add a backdrop color (rectangle filled with that color) to every page, where color can be `#rrggbb` or `rrggbbaa` or `white` or `black` or `dominant` If it’s `dominant`, we rasterize the page and use the dominant color of the bitmap.

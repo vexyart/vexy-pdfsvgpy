@@ -63,11 +63,11 @@ vexy-pdfsvgpy regularize --input messy.pdf --output clean.pdf
 
 Format specs follow `{format}_{packaging}{content}`. Either qualifier can be omitted when equal to the default.
 
-| Qualifier | Codes | Meaning |
-|-----------|-------|---------|
+| Qualifier          | Codes                        | Meaning                                         |
+| ------------------ | ---------------------------- | ----------------------------------------------- |
 | Packaging (vector) | `d` (default), `m`, `l`, `s` | collection / multi-page / layered / single-page |
-| Packaging (bitmap) | `d` (default), `l` | collection / layered (APNG) |
-| Content (vector) | `o` (default), `t`, `b` | outlines / text / bitmap-only |
+| Packaging (bitmap) | `d` (default), `l`           | collection / layered (APNG)                     |
+| Content (vector)   | `o` (default), `t`, `b`      | outlines / text / bitmap-only                   |
 
 Examples: `pdf_mo` = multi-page PDF with outline text. `svg_lt` = layered SVG with preserved text. `png` = `png_d`.
 
@@ -75,20 +75,20 @@ Examples: `pdf_mo` = multi-page PDF with outline text. `svg_lt` = layered SVG wi
 
 ## Backends
 
-| Capability | Primary | Alternate | Hint |
-|---|---|---|---|
-| PDF → PNG | `pymupdf` | `pypdfium2`, Quartz (`ap`) | `mu` / `ap` |
-| PDF → SVG | `pymupdf` | — | `mu` |
-| SVG → PNG | `resvg-py` | `pymupdf` | `re` / `mu` |
-| SVG → PDF | `pymupdf` | — | `mu` |
-| PNG/JPG → SVG (trace) | `vtracer` | — | — |
-| PNG/JPG → PDF (wrap) | `pymupdf` | `pikepdf` | — |
-| PDF split | `pypdf` | `pikepdf`, Quartz | `pk` / `ap` |
-| PDF merge | `pikepdf` | `pypdf`, Quartz | `pk` / `ap` |
-| PDF normalize | `pymupdf` | Quartz (`ap`) | `mu` / `ap` |
-| SVG normalize | `pymupdf` round-trip | `resvg` raster-wrap | `mu` / `re` |
-| PDF layers (OCGs) | `pymupdf` | `pikepdf` | `mu` / `pk` |
-| SVG layers (`<g>`) | `lxml` | — | — |
+| Capability            | Primary              | Alternate                  | Hint        |
+| --------------------- | -------------------- | -------------------------- | ----------- |
+| PDF → PNG             | `pymupdf`            | `pypdfium2`, Quartz (`ap`) | `mu` / `ap` |
+| PDF → SVG             | `pymupdf`            | —                          | `mu`        |
+| SVG → PNG             | `resvg-py`           | `pymupdf`                  | `re` / `mu` |
+| SVG → PDF             | `pymupdf`            | —                          | `mu`        |
+| PNG/JPG → SVG (trace) | `vtracer`            | —                          | —           |
+| PNG/JPG → PDF (wrap)  | `pymupdf`            | `pikepdf`                  | —           |
+| PDF split             | `pypdf`              | `pikepdf`, Quartz          | `pk` / `ap` |
+| PDF merge             | `pikepdf`            | `pypdf`, Quartz            | `pk` / `ap` |
+| PDF normalize         | `pymupdf`            | Quartz (`ap`)              | `mu` / `ap` |
+| SVG normalize         | `pymupdf` round-trip | `resvg` raster-wrap        | `mu` / `re` |
+| PDF layers (OCGs)     | `pymupdf`            | `pikepdf`                  | `mu` / `pk` |
+| SVG layers (`<g>`)    | `lxml`               | —                          | —           |
 
 Pass `hints` to prefer a specific backend: `convert(..., hints="re")` forces resvg for SVG → PNG.
 

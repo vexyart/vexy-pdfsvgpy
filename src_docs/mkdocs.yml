@@ -41,24 +41,13 @@ markdown_extensions:
   - pymdownx.tabbed: {alternate_style: true}
   - pymdownx.tasklist: {custom_checkbox: true}
 plugins:
-  - search
+  - materialx/meta
+  - materialx/tags
+  - awesome-nav
+  - materialx/search
   - fly
 extra:
   fly:
     chrome: none
     hue: indigo
     links: accent
-nav:
-  - Home: index.md
-  - Getting started:
-      - Installation: installation.md
-      - Quick start: quickstart.md
-  - Reference:
-      - CLI reference: cli.md
-      - Python API: api.md
-      - Format grammar: format-grammar.md
-      - Backends: backends.md
-  - Internals:
-      - Architecture: architecture.md
-      - Troubleshooting: troubleshooting.md
-      - Contributing: contributing.md

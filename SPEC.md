@@ -8,7 +8,7 @@ Unified Python library and Fire CLI for lossless, pure-pip PDF ⇄ SVG ⇄ PNG/J
 
 This document is the contract. It is derived from `IDEA.md` (qualifier grammar, ops, hints), `CLAUDE.md` (scope, backend rules), and `external/pdfsvgpy_demo.py` (the executable reference that already does 90% of this against `testdata/`).
 
----
+______________________________________________________________________
 
 ## 1. Scope
 
@@ -29,31 +29,31 @@ Out of scope (explicit):
 - Edit-in-place semantic PDF manipulation (annotations, forms, OCR). This is a conversion tool, not an editor.
 - True text-preserving PDF→SVG. PDF→SVG is inherently lossy — `text_as_path=True` is the only reliable path. Document the tradeoff in the API.
 
----
+______________________________________________________________________
 
 ## 2. Backend stack (locked)
 
-| Capability                    | Primary            | Alternate                    | Hint | Notes |
-|-------------------------------|--------------------|------------------------------|------|-------|
-| PDF → PNG                     | `pymupdf`          | `pypdfium2`, Quartz (`ap`)   | `mu` / `ap` | dpi= for pymupdf, scale=dpi/72 for pdfium |
-| PDF → SVG                     | `pymupdf`          | —                            | `mu` | `page.get_svg_image(text_as_path=True)` always |
-| SVG → PNG                     | `resvg-py`         | `pymupdf`                    | `re` / `mu` | resvg is higher fidelity; pymupdf handles pt→px natively |
-| SVG → PDF                     | `pymupdf`          | —                            | `mu` | `pymupdf.open(svg).convert_to_pdf()` |
-| PNG / JPG → SVG (trace)       | `vtracer`          | —                            | —    | `convert_image_to_svg_py(...)` |
-| PNG / JPG → PDF (wrap)        | `pymupdf`          | `pikepdf`                    | —    | insert image on a new page |
-| PNG / JPG → SVG (wrap, no trace) | builtin (base64 `<image>`) | — | — | fallback when tracing is wrong choice |
-| PDF split                     | `pypdf`            | `pikepdf`, Quartz            | `pk` / `ap` | pikepdf is lossless; pypdf is pure-Python |
-| PDF merge                     | `pikepdf`          | `pypdf`, Quartz              | `pk` / `ap` | pikepdf preserves structure |
-| PDF normalize (regularize)    | `pymupdf`          | Quartz (`ap`)                | `mu` / `ap` | `doc.save(clean=True, deflate=True, garbage=4)` |
-| SVG normalize (regularize)    | `pymupdf` round-trip | `resvg` raster-wrap fallback | `mu` / `re` | `get_svg_image(text_as_path=True)` |
-| PDF layers (output OCGs)      | `pymupdf`          | `pikepdf` (flat overlay)     | `mu` / `pk` | `add_ocg()` + `show_pdf_page(..., oc=xref)` |
-| SVG layers (output groups)    | `lxml` + backend   | —                            | —    | `<g inkscape:groupmode="layer">` |
+| Capability                       | Primary                    | Alternate                    | Hint        | Notes                                                    |
+| -------------------------------- | -------------------------- | ---------------------------- | ----------- | -------------------------------------------------------- |
+| PDF → PNG                        | `pymupdf`                  | `pypdfium2`, Quartz (`ap`)   | `mu` / `ap` | dpi= for pymupdf, scale=dpi/72 for pdfium                |
+| PDF → SVG                        | `pymupdf`                  | —                            | `mu`        | `page.get_svg_image(text_as_path=True)` always           |
+| SVG → PNG                        | `resvg-py`                 | `pymupdf`                    | `re` / `mu` | resvg is higher fidelity; pymupdf handles pt→px natively |
+| SVG → PDF                        | `pymupdf`                  | —                            | `mu`        | `pymupdf.open(svg).convert_to_pdf()`                     |
+| PNG / JPG → SVG (trace)          | `vtracer`                  | —                            | —           | `convert_image_to_svg_py(...)`                           |
+| PNG / JPG → PDF (wrap)           | `pymupdf`                  | `pikepdf`                    | —           | insert image on a new page                               |
+| PNG / JPG → SVG (wrap, no trace) | builtin (base64 `<image>`) | —                            | —           | fallback when tracing is wrong choice                    |
+| PDF split                        | `pypdf`                    | `pikepdf`, Quartz            | `pk` / `ap` | pikepdf is lossless; pypdf is pure-Python                |
+| PDF merge                        | `pikepdf`                  | `pypdf`, Quartz              | `pk` / `ap` | pikepdf preserves structure                              |
+| PDF normalize (regularize)       | `pymupdf`                  | Quartz (`ap`)                | `mu` / `ap` | `doc.save(clean=True, deflate=True, garbage=4)`          |
+| SVG normalize (regularize)       | `pymupdf` round-trip       | `resvg` raster-wrap fallback | `mu` / `re` | `get_svg_image(text_as_path=True)`                       |
+| PDF layers (output OCGs)         | `pymupdf`                  | `pikepdf` (flat overlay)     | `mu` / `pk` | `add_ocg()` + `show_pdf_page(..., oc=xref)`              |
+| SVG layers (output groups)       | `lxml` + backend           | —                            | —           | `<g inkscape:groupmode="layer">`                         |
 
 **Forbidden backends** (do not import, do not add to `pyproject.toml`): `cairosvg`, `pdf2image`, `svglib`, `reportlab`, `Pillow` for PDF rendering, `skia-python`, `pdfkit`, `weasyprint`, anything needing Cairo/Poppler/Ghostscript. If a capability seems to require one, stop and re-read `IDEA.md`.
 
 `Pillow` is allowed only for PNG/JPG metadata reads and re-encoding (no PDF involvement). `loguru` and `rich` are allowed for logging/CLI UX.
 
----
+______________________________________________________________________
 
 ## 3. Format grammar (from `IDEA.md` §"Input and output file format support")
 
@@ -63,27 +63,27 @@ A format spec is `{format}-{packaging}{content}`.
 
 **Packaging qualifiers (vector formats `pdf` / `svg`):**
 
-| Code | Meaning                        | Notes |
-|------|--------------------------------|-------|
-| `d`  | collection of single-page files (DEFAULT) | one file per document |
-| `m`  | multi-page file                | PDF only |
-| `l`  | layered single-page file       | PDF: OCGs; SVG: `<g>` groups |
-| `s`  | single-page file               | exactly one page |
+| Code | Meaning                                   | Notes                        |
+| ---- | ----------------------------------------- | ---------------------------- |
+| `d`  | collection of single-page files (DEFAULT) | one file per document        |
+| `m`  | multi-page file                           | PDF only                     |
+| `l`  | layered single-page file                  | PDF: OCGs; SVG: `<g>` groups |
+| `s`  | single-page file                          | exactly one page             |
 
 **Packaging qualifiers (bitmap formats `png` / `jpg`):**
 
-| Code | Meaning                        | Notes |
-|------|--------------------------------|-------|
-| `d`  | collection of files (DEFAULT)  | |
-| `l`  | layered single-page file       | APNG for `png`; not supported for `jpg` |
+| Code | Meaning                       | Notes                                   |
+| ---- | ----------------------------- | --------------------------------------- |
+| `d`  | collection of files (DEFAULT) |                                         |
+| `l`  | layered single-page file      | APNG for `png`; not supported for `jpg` |
 
 **Content qualifiers (vector formats only):**
 
-| Code | Meaning                          | Notes |
-|------|----------------------------------|-------|
-| `o`  | outlines (DEFAULT)               | text → path via `text_as_path=True` |
-| `t`  | text, with embedded fonts if possible | attempt to preserve, best-effort |
-| `b`  | bitmap-only                      | rasterize then wrap as image |
+| Code | Meaning                               | Notes                               |
+| ---- | ------------------------------------- | ----------------------------------- |
+| `o`  | outlines (DEFAULT)                    | text → path via `text_as_path=True` |
+| `t`  | text, with embedded fonts if possible | attempt to preserve, best-effort    |
+| `b`  | bitmap-only                           | rasterize then wrap as image        |
 
 Either qualifier may be omitted when equal to the default. `pdf_mo` = multi-page PDF with outlines (the typical case). `svg_lt` = layered SVG with preserved text. `png` alone = `png_d`.
 
@@ -99,7 +99,7 @@ Routing rules (from IDEA.md §"roles"):
 - Bitmap output with no vector output → route through an implied vector target, then rasterize.
 - Vector-only → skip wrapping.
 
----
+______________________________________________________________________
 
 ## 4. Tool hints
 
@@ -114,7 +114,7 @@ CLI: `--hint re,mu` (comma-separated, order defines priority). API: `hints=("re"
 
 Dispatch rule: find the first backend in the capability table whose key appears in the hint list. If none, use the primary.
 
----
+______________________________________________________________________
 
 ## 5. Operations
 
@@ -176,7 +176,7 @@ Applied after size-and-crop, before final encoding. For vector outputs, ops that
 - `--contrast N` — contrast delta; negative softens.
 - `--backdrop COLOR` — fill behind the page with `COLOR`. Accepts `#rrggbb`, `#rrggbbaa`, `white`, `black`, `dominant`. `dominant` rasterizes, samples the most frequent color, uses that.
 
----
+______________________________________________________________________
 
 ## 6. Architecture
 
@@ -210,10 +210,10 @@ cli.py               — Fire CLI entry point
 **Design rules** (from `CLAUDE.md`):
 
 1. **Parse, don't validate at the boundary.** `FormatSpec.parse("pdf_mo")` returns a typed object; internals only accept typed objects.
-2. **One engine per capability.** `dispatch.resolve(cap, hints)` returns exactly one `Backend`. No ambiguity in inner code.
-3. **Errors as data at the API boundary.** Narrow exceptions: `UnsupportedConversion`, `BackendFailure`, `InvalidInput`. Never leak `fitz.FileDataError` or `pikepdf.PdfError` to callers.
-4. **Intermediate `Document` type.** Every conversion is `Input → Document → Output`. `Document` holds typed pages as either PDF bytes, SVG strings, or bitmap tensors (Pillow `Image`), plus per-page metadata (dimensions, origin, layer name). Backends consume and produce `Document`s.
-5. **Flat functions over classes.** `Manager`/`Handler`/`Framework` names are banned per CLAUDE.md §6.
+1. **One engine per capability.** `dispatch.resolve(cap, hints)` returns exactly one `Backend`. No ambiguity in inner code.
+1. **Errors as data at the API boundary.** Narrow exceptions: `UnsupportedConversion`, `BackendFailure`, `InvalidInput`. Never leak `fitz.FileDataError` or `pikepdf.PdfError` to callers.
+1. **Intermediate `Document` type.** Every conversion is `Input → Document → Output`. `Document` holds typed pages as either PDF bytes, SVG strings, or bitmap tensors (Pillow `Image`), plus per-page metadata (dimensions, origin, layer name). Backends consume and produce `Document`s.
+1. **Flat functions over classes.** `Manager`/`Handler`/`Framework` names are banned per CLAUDE.md §6.
 
 **Pipeline planning** (`dispatch.plan`):
 
@@ -226,12 +226,12 @@ A `Step` is `(capability, backend, kwargs)`. Example: `("svg → png", resvg_bac
 Rules:
 
 1. If `input.format == output.format` and only packaging/qualifier differs → reshape only.
-2. Else: vector-in → vector-out is one step; vector-in → bitmap-out is vector-convert + rasterize; bitmap-in → vector-out is trace-or-wrap + vector-convert.
-3. Reshape ops (`pages2docs`, `docs2layers`, etc.) are inserted based on packaging mismatch.
-4. `--regularize` inserts a normalization step at the vector layer boundary.
-5. Size-and-crop and color ops are inserted after vector conversion, before rasterization (or at the final step if output is vector).
+1. Else: vector-in → vector-out is one step; vector-in → bitmap-out is vector-convert + rasterize; bitmap-in → vector-out is trace-or-wrap + vector-convert.
+1. Reshape ops (`pages2docs`, `docs2layers`, etc.) are inserted based on packaging mismatch.
+1. `--regularize` inserts a normalization step at the vector layer boundary.
+1. Size-and-crop and color ops are inserted after vector conversion, before rasterization (or at the final step if output is vector).
 
----
+______________________________________________________________________
 
 ## 7. Public API
 
@@ -264,7 +264,7 @@ doc.save("out.pdf", spec=spec)
 
 Exactly one public entry point — `convert()` — plus the primitives (`FormatSpec`, `Document`, `Hints`, `convert_document`, the operation functions). No global state, no config files, no plugin registry.
 
----
+______________________________________________________________________
 
 ## 8. CLI (`vexy-pdfsvgpy`, built on Fire)
 
@@ -287,7 +287,7 @@ Subcommands: `convert` (everything), `split`, `merge`, `regularize` (shortcuts t
 
 Output filename templating supports `{stem}`, `{page}`, `{index}`, `{backend}`, `{ext}`. Default when input is multi-page and output has no template: append `-p{page:02d}` before extension.
 
----
+______________________________________________________________________
 
 ## 9. Error model
 
@@ -301,7 +301,7 @@ class UnsupportedOnPlatform(VexyError): ...      # `ap` hint on non-darwin
 
 Never leak `fitz.*`, `pikepdf.*`, `pypdfium2.*`, `vtracer.*`, `resvg_py.*` exception types. Wrap at the backend boundary, include backend name and op.
 
----
+______________________________________________________________________
 
 ## 10. Testing and verification strategy
 
@@ -337,11 +337,11 @@ uv run vexy-pdfsvgpy convert --input testdata/tiger.svg --output /tmp/tiger.png 
 
 Run these manually on every phase boundary. If any fails, the phase isn't done.
 
----
+______________________________________________________________________
 
 ## 11. Implementation process
 
-**Phase 0 — Bootstrap (<30 min).** `pyproject.toml` (hatch-vcs, ruff, mypy, pytest), `uv sync`, empty package skeleton, `this_file` markers, pre-commit hook or `test.sh` wrapper. Single smoke test that imports the package.
+**Phase 0 — Bootstrap (\<30 min).** `pyproject.toml` (hatch-vcs, ruff, mypy, pytest), `uv sync`, empty package skeleton, `this_file` markers, pre-commit hook or `test.sh` wrapper. Single smoke test that imports the package.
 
 **Phase 1 — Types and grammar (~1h).** `FormatSpec`, `Packaging`, `Content`, `Role`, `Hint` as enums/dataclasses. Parser in `types.py`. Full unit tests. Round-trip property tests.
 
@@ -350,13 +350,13 @@ Run these manually on every phase boundary. If any fails, the phase isn't done.
 **Phase 3 — Backends, one at a time, verified against `testdata/` (~4-6h).**
 
 1. `pymupdf_backend` — PDF ⇄ SVG ⇄ PDF, PDF → PNG, PDF normalize. Verify against `testdata/fontlab_posters.pdf` and `hello_glyphs.svg`.
-2. `pdfium_backend` — PDF → PNG. Verify against `testdata/papercut.pdf`.
-3. `resvg_backend` — SVG → PNG with pt→px fallback. Verify against `testdata/tiger.svg`.
-4. `pypdf_backend` — split, merge. Verify splits `regularity.pdf` into the right page count.
-5. `pikepdf_backend` — split, merge, overlay. Verify.
-6. `vtracer_backend` — PNG/JPG → SVG. Verify trace on a pymupdf rendering.
-7. `apple_backend` — darwin-only. Verify on macOS.
-8. `wrap_backend` — base64 `<image>` SVG and bitmap-in-PDF. No external deps.
+1. `pdfium_backend` — PDF → PNG. Verify against `testdata/papercut.pdf`.
+1. `resvg_backend` — SVG → PNG with pt→px fallback. Verify against `testdata/tiger.svg`.
+1. `pypdf_backend` — split, merge. Verify splits `regularity.pdf` into the right page count.
+1. `pikepdf_backend` — split, merge, overlay. Verify.
+1. `vtracer_backend` — PNG/JPG → SVG. Verify trace on a pymupdf rendering.
+1. `apple_backend` — darwin-only. Verify on macOS.
+1. `wrap_backend` — base64 `<image>` SVG and bitmap-in-PDF. No external deps.
 
 After each backend, run `uvx hatch test` and write an `examples/` script that uses it end-to-end. Don't start the next backend until the previous is green.
 
@@ -368,16 +368,16 @@ After each backend, run `uvx hatch test` and write an `examples/` script that us
 
 **Phase 7 — CLI (~1h).** Fire wrapper around `convert()`. Rich output. Filename templating. Smoke-test all three sample CLI invocations from §10.
 
-**Phase 8 — Examples, docs, polish (~1h).** `examples/*.py`, `README.md` (<200 lines per CLAUDE.md), `CHANGELOG.md`, `DEPENDENCIES.md`, `WORK.md`.
+**Phase 8 — Examples, docs, polish (~1h).** `examples/*.py`, `README.md` (\<200 lines per CLAUDE.md), `CHANGELOG.md`, `DEPENDENCIES.md`, `WORK.md`.
 
 **Iteration loop (per phase)**:
 
 1. Write the failing test first (red).
-2. Implement the minimum code to pass (green).
-3. Run the full post-edit chain from CLAUDE.md §"commands".
-4. Read the diff line-by-line — would a senior reviewer call it overcomplicated?
-5. Update `WORK.md` with what got done and what broke.
-6. Move to the next phase only when tests are green AND a real `uv run` CLI invocation succeeds against `testdata/`.
+1. Implement the minimum code to pass (green).
+1. Run the full post-edit chain from CLAUDE.md §"commands".
+1. Read the diff line-by-line — would a senior reviewer call it overcomplicated?
+1. Update `WORK.md` with what got done and what broke.
+1. Move to the next phase only when tests are green AND a real `uv run` CLI invocation succeeds against `testdata/`.
 
 **Real-life verification** after each backend is wired:
 
@@ -396,19 +396,19 @@ If the output doesn't render in Preview.app or Chrome, the phase isn't done.
 - Run `uvx ruff check --select ALL src/vexy_pdfsvgpy/` — triage.
 - Re-read `IDEA.md` §"Tool hints" and §"size-and-crop" — is the implementation faithful?
 
----
+______________________________________________________________________
 
 ## 12. Acceptance criteria
 
 The library ships when:
 
 1. `uv sync && uvx hatch test` is green on a clean clone on macOS, Linux, and Windows (CI runs all three).
-2. Every operation in §5 has at least one unit test and one real-data integration test.
-3. Every backend adapter in §2 has a test that invokes its real API against a `testdata/` fixture.
-4. `convert()` handles the full graph edge set in §6 (pdf↔svg↔png, pdf↔jpg, svg↔png, svg↔jpg, png↔svg, plus bitmap-wrap and bitmap-trace variants).
-5. `--regularize`, `--dim`, `--scale`, `--crop`, every color op works end-to-end on at least one fixture per op.
-6. The Fire CLI runs the three smoke invocations in §10 without error on a fresh install.
-7. `README.md` shows install + one CLI example + one Python example, under 200 lines.
-8. `DEPENDENCIES.md` lists every dep with a one-line "why this, not X" justification.
-9. Zero imports from `cairosvg`, `pdf2image`, `svglib`, `reportlab`, `skia-python`, `pdfkit`, `weasyprint`. Grep confirms.
-10. `fd -e py src/ -x wc -l {} \;` shows no file over 200 lines; no function over 40 lines.
+1. Every operation in §5 has at least one unit test and one real-data integration test.
+1. Every backend adapter in §2 has a test that invokes its real API against a `testdata/` fixture.
+1. `convert()` handles the full graph edge set in §6 (pdf↔svg↔png, pdf↔jpg, svg↔png, svg↔jpg, png↔svg, plus bitmap-wrap and bitmap-trace variants).
+1. `--regularize`, `--dim`, `--scale`, `--crop`, every color op works end-to-end on at least one fixture per op.
+1. The Fire CLI runs the three smoke invocations in §10 without error on a fresh install.
+1. `README.md` shows install + one CLI example + one Python example, under 200 lines.
+1. `DEPENDENCIES.md` lists every dep with a one-line "why this, not X" justification.
+1. Zero imports from `cairosvg`, `pdf2image`, `svglib`, `reportlab`, `skia-python`, `pdfkit`, `weasyprint`. Grep confirms.
+1. `fd -e py src/ -x wc -l {} \;` shows no file over 200 lines; no function over 40 lines.

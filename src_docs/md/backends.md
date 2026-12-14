@@ -6,19 +6,19 @@ Each conversion is one *capability*, such as `pdf_to_png`. Each capability has a
 
 This is the table the dispatcher builds on import. The left-most backend is the default.
 
-| Capability | Backends, in order (hint code) | Default output |
-|---|---|---|
-| `pdf_to_png` | `pymupdf` (`mu`), `pdfium` (`mu`), `apple` (`ap`), `ghostscript` (`gs`) | Page 1 at 300 dpi |
-| `pdf_to_svg` | `pymupdf` (`mu`) | Page 1, text kept as `<text>` |
-| `svg_to_png` | `resvg` (`re`), `pymupdf` (`mu`), `cairo` (`ca`) | 2048 px wide |
-| `svg_to_pdf` | `pymupdf` (`mu`), `cairo` (`ca`) | One-page PDF |
-| `png_to_svg_trace` | `vtracer` (`re`) | Color spline tracing; used for PNG and JPG input |
-| `bitmap_to_pdf` | `wrap` (`mu`) | Bitmap placed in a PDF page by `pymupdf` |
-| `pdf_normalize` | `pymupdf` (`mu`), `apple` (`ap`), `ghostscript` (`gs`) | `clean=True`, `deflate=True`, `garbage=4` |
-| `svg_normalize` | `pymupdf` (`mu`) | First page re-emitted as SVG |
-| `pdf_split` | `pypdf` (`pk`), `pikepdf` (`pk`), `apple` (`ap`) | Not used by `convert()` |
-| `pdf_merge` | `pikepdf` (`pk`), `pypdf` (`pk`), `apple` (`ap`) | Not used by `convert()` |
-| `png_to_svg_wrap` | `wrap` (`mu`) | Not used by `convert()` |
+| Capability         | Backends, in order (hint code)                                          | Default output                                   |
+| ------------------ | ----------------------------------------------------------------------- | ------------------------------------------------ |
+| `pdf_to_png`       | `pymupdf` (`mu`), `pdfium` (`mu`), `apple` (`ap`), `ghostscript` (`gs`) | Page 1 at 300 dpi                                |
+| `pdf_to_svg`       | `pymupdf` (`mu`)                                                        | Page 1, text kept as `<text>`                    |
+| `svg_to_png`       | `resvg` (`re`), `pymupdf` (`mu`), `cairo` (`ca`)                        | 2048 px wide                                     |
+| `svg_to_pdf`       | `pymupdf` (`mu`), `cairo` (`ca`)                                        | One-page PDF                                     |
+| `png_to_svg_trace` | `vtracer` (`re`)                                                        | Color spline tracing; used for PNG and JPG input |
+| `bitmap_to_pdf`    | `wrap` (`mu`)                                                           | Bitmap placed in a PDF page by `pymupdf`         |
+| `pdf_normalize`    | `pymupdf` (`mu`), `apple` (`ap`), `ghostscript` (`gs`)                  | `clean=True`, `deflate=True`, `garbage=4`        |
+| `svg_normalize`    | `pymupdf` (`mu`)                                                        | First page re-emitted as SVG                     |
+| `pdf_split`        | `pypdf` (`pk`), `pikepdf` (`pk`), `apple` (`ap`)                        | Not used by `convert()`                          |
+| `pdf_merge`        | `pikepdf` (`pk`), `pypdf` (`pk`), `apple` (`ap`)                        | Not used by `convert()`                          |
+| `png_to_svg_wrap`  | `wrap` (`mu`)                                                           | Not used by `convert()`                          |
 
 The `split` and `merge` CLI subcommands call `pikepdf` directly through `vexy_pdfsvgpy.operations.reshape`, not through the dispatcher.
 
@@ -28,14 +28,14 @@ The `split` and `merge` CLI subcommands call `pikepdf` directly through `vexy_pd
 
 A hint is a two-letter code. You can pass several, separated by commas; the order sets the priority.
 
-| Code | Backend |
-|---|---|
-| `mu` | PyMuPDF |
+| Code | Backend                                               |
+| ---- | ----------------------------------------------------- |
+| `mu` | PyMuPDF                                               |
 | `re` | resvg (and `vtracer`, which is registered under `re`) |
-| `pk` | pypdf / pikepdf |
-| `ap` | Apple PDFKit and Quartz (macOS only) |
-| `ca` | CairoSVG (needs the `cairo` extra) |
-| `gs` | Ghostscript (needs the `ghostscript` extra) |
+| `pk` | pypdf / pikepdf                                       |
+| `ap` | Apple PDFKit and Quartz (macOS only)                  |
+| `ca` | CairoSVG (needs the `cairo` extra)                    |
+| `gs` | Ghostscript (needs the `ghostscript` extra)           |
 
 The dispatcher goes through your hints in order. For the first hint that matches a backend of the capability, that backend runs. If no hint matches, the default runs. An unknown code raises `InvalidInput`.
 

@@ -11,11 +11,11 @@ This page follows one PDF through the main operations. Each step shows the CLI c
 
 1. Run the conversion:
 
-    ```bash
-    vexy-pdfsvgpy convert --input report.pdf --output report.png
-    ```
+   ```bash
+   vexy-pdfsvgpy convert --input report.pdf --output report.png
+   ```
 
-2. Read the summary table. It lists the input path, the output path and the output size in bytes.
+1. Read the summary table. It lists the input path, the output path and the output size in bytes.
 
 The default backend, `pymupdf`, renders the first page (`page=0`) at 300 dpi. The same call from Python:
 
@@ -83,19 +83,19 @@ The bitmap is placed in a one-page PDF without tracing.
 
 1. Split a multi-page PDF into one file per page:
 
-    ```bash
-    vexy-pdfsvgpy split --input book.pdf --out_dir ./pages/
-    ```
+   ```bash
+   vexy-pdfsvgpy split --input book.pdf --out_dir ./pages/
+   ```
 
-    For a three-page `book.pdf`, the result is `pages/book-pikepdf-page-01.pdf`, `pages/book-pikepdf-page-02.pdf` and `pages/book-pikepdf-page-03.pdf`.
+   For a three-page `book.pdf`, the result is `pages/book-pikepdf-page-01.pdf`, `pages/book-pikepdf-page-02.pdf` and `pages/book-pikepdf-page-03.pdf`.
 
-2. Merge PDFs back into one file:
+1. Merge PDFs back into one file:
 
-    ```bash
-    vexy-pdfsvgpy merge --inputs "pages/book-pikepdf-page-01.pdf,pages/book-pikepdf-page-03.pdf" --output short.pdf
-    ```
+   ```bash
+   vexy-pdfsvgpy merge --inputs "pages/book-pikepdf-page-01.pdf,pages/book-pikepdf-page-03.pdf" --output short.pdf
+   ```
 
-    The pages appear in the order of the comma-separated list.
+   The pages appear in the order of the comma-separated list.
 
 ## Normalize a PDF
 

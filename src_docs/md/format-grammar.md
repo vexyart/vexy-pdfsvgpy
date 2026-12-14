@@ -16,15 +16,15 @@ A format spec is a format name, optionally followed by an underscore and one or 
 
 Letters are case-insensitive. A qualifier can be omitted when it equals the default.
 
-| Qualifier | Code | Meaning |
-|---|---|---|
-| Packaging | `d` (default) | Collection of single files: one output per input. |
-| Packaging | `m` | Multi-page file. |
-| Packaging | `l` | Layered single-page file. |
-| Packaging | `s` | Single-page file. |
-| Content (vector only) | `o` (default) | Outlines: text as paths. |
-| Content (vector only) | `t` | Text with embedded fonts. |
-| Content (vector only) | `b` | Bitmap only. |
+| Qualifier             | Code          | Meaning                                           |
+| --------------------- | ------------- | ------------------------------------------------- |
+| Packaging             | `d` (default) | Collection of single files: one output per input. |
+| Packaging             | `m`           | Multi-page file.                                  |
+| Packaging             | `l`           | Layered single-page file.                         |
+| Packaging             | `s`           | Single-page file.                                 |
+| Content (vector only) | `o` (default) | Outlines: text as paths.                          |
+| Content (vector only) | `t`           | Text with embedded fonts.                         |
+| Content (vector only) | `b`           | Bitmap only.                                      |
 
 ## Validation rules
 
@@ -76,11 +76,11 @@ convert(input="./pdfs/", output="./pngs/", binput="pdf_d", boutput="png_d")
 Step by step, for a folder containing `a.pdf` and `b.pdf`:
 
 1. `binput="pdf_d"` parses to format `pdf`, packaging `d`, content `o`.
-2. Because the input is a directory and the packaging is `d`, `convert()` collects `a.pdf` and `b.pdf`.
-3. `boutput="png_d"` parses to format `png`, packaging `d`.
-4. The planner picks the `pdf_to_png` capability for each file.
-5. `convert()` creates `./pngs/` and writes `./pngs/a.png` and `./pngs/b.png`.
-6. The call returns `[Path('pngs/a.png'), Path('pngs/b.png')]`.
+1. Because the input is a directory and the packaging is `d`, `convert()` collects `a.pdf` and `b.pdf`.
+1. `boutput="png_d"` parses to format `png`, packaging `d`.
+1. The planner picks the `pdf_to_png` capability for each file.
+1. `convert()` creates `./pngs/` and writes `./pngs/a.png` and `./pngs/b.png`.
+1. The call returns `[Path('pngs/a.png'), Path('pngs/b.png')]`.
 
 ## Flag precedence
 

@@ -18,29 +18,29 @@ convert(input, output, ...)
 
 ## Source layout
 
-| Module | Role |
-|---|---|
-| `vexy_pdfsvgpy/__init__.py` | `convert()`, input gathering, public exports |
-| `types.py` | `FormatSpec`, `Packaging`, `Content`, `Hint`, `Hints` |
-| `pipeline.py` | `plan()`, `execute()`, `Step` |
-| `dispatch.py` | `Capability`, the backend table, `resolve()` |
-| `backends/` | One module per library: `pymupdf_backend`, `pdfium_backend`, `resvg_backend`, `pypdf_backend`, `pikepdf_backend`, `vtracer_backend`, `wrap_backend`, `apple_backend`, `cairo_backend`, `ghostscript_backend` |
-| `operations/` | `reshape`, `regularize`, `sizecrop`, `color` |
-| `document.py` | `Document`, `Page` |
-| `paths.py` | Output file name templating |
-| `errors.py` | `VexyError` and subclasses |
-| `cli.py` | The Fire `CLI` class and `main()` |
+| Module                      | Role                                                                                                                                                                                                         |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `vexy_pdfsvgpy/__init__.py` | `convert()`, input gathering, public exports                                                                                                                                                                 |
+| `types.py`                  | `FormatSpec`, `Packaging`, `Content`, `Hint`, `Hints`                                                                                                                                                        |
+| `pipeline.py`               | `plan()`, `execute()`, `Step`                                                                                                                                                                                |
+| `dispatch.py`               | `Capability`, the backend table, `resolve()`                                                                                                                                                                 |
+| `backends/`                 | One module per library: `pymupdf_backend`, `pdfium_backend`, `resvg_backend`, `pypdf_backend`, `pikepdf_backend`, `vtracer_backend`, `wrap_backend`, `apple_backend`, `cairo_backend`, `ghostscript_backend` |
+| `operations/`               | `reshape`, `regularize`, `sizecrop`, `color`                                                                                                                                                                 |
+| `document.py`               | `Document`, `Page`                                                                                                                                                                                           |
+| `paths.py`                  | Output file name templating                                                                                                                                                                                  |
+| `errors.py`                 | `VexyError` and subclasses                                                                                                                                                                                   |
+| `cli.py`                    | The Fire `CLI` class and `main()`                                                                                                                                                                            |
 
 ## Follow one call
 
 Take `convert(input="logo.svg", output="logo.png", hints="mu", dpi=96)`.
 
 1. **Parse.** No `vinput` or `binput` is given, so `FormatSpec.from_extension("logo.svg")` returns `svg` (packaging `d`, content `o`). The output becomes `png` (packaging `d`). `Hints.parse("mu")` returns `(Hint.MU,)`.
-2. **Gather.** The input is a file, so the list is `[Path("logo.svg")]`.
-3. **Plan.** The formats differ, so `plan()` looks up `("svg", "png")` in its table of direct conversions and finds `Capability.SVG_TO_PNG`.
-4. **Dispatch.** `resolve()` reads the backends for `svg_to_png`: `resvg` (`re`), `pymupdf` (`mu`), `cairo` (`ca`). The first hint, `mu`, matches `pymupdf`, so the step uses `pymupdf_backend.svg_to_png`.
-5. **Execute.** `execute()` calls `svg_to_png(Path("logo.svg"), Path("logo.png"), dpi=96)`. The backend renders the SVG with PyMuPDF and saves the PNG.
-6. **Return.** `convert()` returns `Path("logo.png")`.
+1. **Gather.** The input is a file, so the list is `[Path("logo.svg")]`.
+1. **Plan.** The formats differ, so `plan()` looks up `("svg", "png")` in its table of direct conversions and finds `Capability.SVG_TO_PNG`.
+1. **Dispatch.** `resolve()` reads the backends for `svg_to_png`: `resvg` (`re`), `pymupdf` (`mu`), `cairo` (`ca`). The first hint, `mu`, matches `pymupdf`, so the step uses `pymupdf_backend.svg_to_png`.
+1. **Execute.** `execute()` calls `svg_to_png(Path("logo.svg"), Path("logo.png"), dpi=96)`. The backend renders the SVG with PyMuPDF and saves the PNG.
+1. **Return.** `convert()` returns `Path("logo.png")`.
 
 Without `hints="mu"`, step 4 picks `resvg`, and `dpi=96` fails in step 5 because `resvg_backend.svg_to_png` takes `width`, not `dpi`.
 
@@ -51,14 +51,14 @@ Without `hints="mu"`, step 4 picks `resvg`, and `dpi=96` fails in step 5 because
 - **Same format** (`pdf`→`pdf`, `svg`→`svg`): the normalize capability for that format. Options are not forwarded. PNG→PNG and JPG→JPG raise `UnsupportedConversion`.
 - **Direct conversion**, one step:
 
-| From | To | Capability |
-|---|---|---|
-| `pdf` | `png` | `pdf_to_png` |
-| `pdf` | `svg` | `pdf_to_svg` |
-| `svg` | `pdf` | `svg_to_pdf` |
-| `svg` | `png` | `svg_to_png` |
+| From         | To    | Capability         |
+| ------------ | ----- | ------------------ |
+| `pdf`        | `png` | `pdf_to_png`       |
+| `pdf`        | `svg` | `pdf_to_svg`       |
+| `svg`        | `pdf` | `svg_to_pdf`       |
+| `svg`        | `png` | `svg_to_png`       |
 | `png`, `jpg` | `svg` | `png_to_svg_trace` |
-| `png`, `jpg` | `pdf` | `bitmap_to_pdf` |
+| `png`, `jpg` | `pdf` | `bitmap_to_pdf`    |
 
 Any other pair raises `UnsupportedConversion`, for example `pdf`→`jpg` or `svg`→`jpg`. JPG is accepted as an input but no conversion writes JPG yet.
 
@@ -71,8 +71,8 @@ Any other pair raises `UnsupportedConversion`, for example `pdf`→`jpg` or `svg
 `resolve(cap, hints)`:
 
 1. Gets the backend list for the capability. If it is empty, raises `UnsupportedConversion`.
-2. For each hint in order, returns the first backend with that hint.
-3. Otherwise returns the first backend in the list.
+1. For each hint in order, returns the first backend with that hint.
+1. Otherwise returns the first backend in the list.
 
 ## Error handling
 

@@ -10,6 +10,7 @@ properdocs() {
     --with 'fly-january>=0.4.0' \
     --with mkdocs==1.6.1 \
     --with mkdocs-materialx==10.1.8 \
+    --with mkdocs-awesome-nav==3.3.0 \
     --with pymdown-extensions==11.0.1 \
     properdocs "$@"
 }

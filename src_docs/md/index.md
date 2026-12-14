@@ -8,16 +8,16 @@ Every backend installs as a normal pip wheel. The package does not need Cairo, P
 
 ## What it does
 
-| Input | Output | Default backend |
-|---|---|---|
-| PDF | PNG | `pymupdf` |
-| PDF | SVG | `pymupdf` |
-| SVG | PNG | `resvg-py` |
-| SVG | PDF | `pymupdf` |
-| PNG or JPG | SVG (traced) | `vtracer` |
-| PNG or JPG | PDF (wrapped) | `pymupdf` |
-| PDF | PDF (normalized) | `pymupdf` |
-| SVG | SVG (normalized) | `pymupdf` |
+| Input      | Output           | Default backend |
+| ---------- | ---------------- | --------------- |
+| PDF        | PNG              | `pymupdf`       |
+| PDF        | SVG              | `pymupdf`       |
+| SVG        | PNG              | `resvg-py`      |
+| SVG        | PDF              | `pymupdf`       |
+| PNG or JPG | SVG (traced)     | `vtracer`       |
+| PNG or JPG | PDF (wrapped)    | `pymupdf`       |
+| PDF        | PDF (normalized) | `pymupdf`       |
+| SVG        | SVG (normalized) | `pymupdf`       |
 
 The CLI also splits a multi-page PDF into one file per page and merges several PDFs into one.
 

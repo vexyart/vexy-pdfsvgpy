@@ -1,17 +1,22 @@
+---
+this_file: src_docs/md/troubleshooting.md
+tags: [Troubleshooting]
+---
+
 # Troubleshooting
 
 This page lists the errors you are most likely to see, what causes them, and what to do. Error messages are quoted as the CLI prints them.
 
 ## Known limitations in the current release
 
-| Limitation | Effect | Workaround |
-|---|---|---|
-| Transform flags are not wired up | `--gray`, `--invert`, `--vivid`, `--bright`, `--contrast`, `--backdrop`, `--dim`, `--scale`, `--top`, `--bottom`, `--left`, `--right`, `--crop` and `--regularize` fail in cross-format conversions | Convert first, then post-process with another tool. Use `regularize` only for PDF→PDF or SVG→SVG. |
-| Only the first page is converted | PDF→PNG and PDF→SVG write page 1 | Pass `page=N` from Python (zero-based), or `split` the PDF first and convert each page |
-| No multi-input composition in `convert()` | Several inputs with output packaging `m` or `l` raise `NotImplementedError` | Use `merge`, or `vexy_pdfsvgpy.operations.reshape.docs2layers_pdf` / `docs2layers_svg` |
-| No JPG output | Any conversion to `.jpg` raises `UnsupportedConversion` | Write PNG and convert it with Pillow |
-| Content qualifier has no effect | `pdf_mt` behaves like `pdf_mo` | Use `text_as="paths"` for outlines |
-| Output templates are not applied | `{page:02d}` in `--output` is not expanded | Name the output file yourself |
+| Limitation                                | Effect                                                                                                                                                                                              | Workaround                                                                                        |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Transform flags are not wired up          | `--gray`, `--invert`, `--vivid`, `--bright`, `--contrast`, `--backdrop`, `--dim`, `--scale`, `--top`, `--bottom`, `--left`, `--right`, `--crop` and `--regularize` fail in cross-format conversions | Convert first, then post-process with another tool. Use `regularize` only for PDF→PDF or SVG→SVG. |
+| Only the first page is converted          | PDF→PNG and PDF→SVG write page 1                                                                                                                                                                    | Pass `page=N` from Python (zero-based), or `split` the PDF first and convert each page            |
+| No multi-input composition in `convert()` | Several inputs with output packaging `m` or `l` raise `NotImplementedError`                                                                                                                         | Use `merge`, or `vexy_pdfsvgpy.operations.reshape.docs2layers_pdf` / `docs2layers_svg`            |
+| No JPG output                             | Any conversion to `.jpg` raises `UnsupportedConversion`                                                                                                                                             | Write PNG and convert it with Pillow                                                              |
+| Content qualifier has no effect           | `pdf_mt` behaves like `pdf_mo`                                                                                                                                                                      | Use `text_as="paths"` for outlines                                                                |
+| Output templates are not applied          | `{page:02d}` in `--output` is not expanded                                                                                                                                                          | Name the output file yourself                                                                     |
 
 ## Error messages
 
